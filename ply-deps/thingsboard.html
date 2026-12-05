@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Ten years of ThingsBoard package dependencies, measured with ply-deps: three turning points and what Java developers can learn from them." />
+    <meta name="theme-color" content="#f4f0e8" />
+    <title>ThingsBoard: ten years of dependencies | ply-deps</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./" aria-label="ply-deps, home"><strong>ply-deps</strong></a>
+        <nav aria-label="Main navigation">
+          <a href="./">Home</a>
+          <a href="./#install">Install</a>
+          <a href="https://github.com/plybuild/ply-deps">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header class="article-header">
+          <div class="shell">
+            <p class="eyebrow">A codebase over time · 5 December 2026</p>
+            <h1>ThingsBoard: ten years of dependencies</h1>
+            <p class="lead">A dependency score becomes useful when you can explain why it moved.</p>
+          </div>
+        </header>
+        <div class="shell article-body">
+          <figure class="timeline">
+            <a href="./assets/thingsboard-timeline.png" aria-label="Open the ThingsBoard dependency graph at full size">
+              <img width="2160" height="1260" src="./assets/thingsboard-timeline.png" alt="ThingsBoard dependency history, December 2016 to November 2026. D rises after the 2017 and 2019 DAO changes, peaks in 2020, then declines, with a sharp fall in October 2026. Reach R moves in the opposite direction." />
+            </a>
+            <figcaption>118 monthly measurements with ply-deps 1.0.0. D: higher is better; R: dependency reach in percent. The D axis is zoomed. August and October 2022 have no sample. Open the graph for full size.</figcaption>
+          </figure>
+          <div class="prose">
+            <p>We measured Java package dependencies across ten years of <a href="https://github.com/thingsboard/thingsboard">ThingsBoard</a>, from December 2016 to November 2026. Its measured production code grew from about 15,000 to 380,000 lines. The question was simple: how did the structure of its dependencies change?</p>
+            <p>ply-deps gives that structure a score, D, from 1 to 10. Higher means lower dependency reach: less code sits in a package or depends on it, directly or transitively. The scale is experimental and uncalibrated. The change in D matters, together with the source evidence, more than the number alone.</p>
+            <p>The curve starts at 8.085, falls to 7.336 in June 2017, then climbs after two DAO reorganisations. It peaks at 9.291 in July 2020. From 2022, a gradual decline leads to a sharper fall in autumn 2026; November ends at 7.558. Three turning points explain much of that story.</p>
+            <h2>August 2019: extract the API</h2>
+            <p>The largest monthly improvement is roughly <strong>+1.2 D</strong>, from 7.774 to 8.939. Service interfaces move into <code>common/dao-api</code>, separating their module-based package nodes from the implementations. A DAO cycle containing 19 nodes and 11,065 lines disappears from the model.</p>
+            <p>This is more specific than “smaller packages are better.” One package keeps the same 2,391 lines while its reach falls from 77.65% to 47.99%. The extraction changes who depends on whom. Other cycles remain, including an application component that grows slightly.</p>
+            <h2>July 2017: split the DAO</h2>
+            <p>Refactoring for PostgreSQL separates SQL and NoSQL models and changes DAO interfaces to use shared data types instead of storage entities. D rises from 7.336 to 8.007.</p>
+            <p>The original model package shrinks dramatically, but much of its code moves into new packages. Those packages must be counted too. New SQL code also changes the total code volume. The gain combines changed dependencies, a smaller DAO cycle and a different distribution of code; it cannot be explained by one shrinking directory.</p>
+            <h2>October 2026: ThingsBoard 4.4</h2>
+            <p>The 4.4 expansion takes measured code from about 251,000 to 378,000 lines. D falls from 8.122 to 7.579. The largest application cycle grows from 111 to 170 package nodes, while a DAO cycle reaches 78 nodes.</p>
+            <p>New features add dependencies, and some existing packages become reachable from much more code. This is a substantial change in the codebase being compared. The score describes source structure, not the value of the release or its runtime behaviour.</p>
+            <h2>Follow the dependency back to code</h2>
+            <p>For a Java developer, the useful next step is to inspect the classes and imports holding a cycle together. Identify a responsibility to move or a dependency to invert, then measure the result. One cut may achieve little if another path remains.</p>
+            <p>Keep the scope and tool version consistent. Check coverage before celebrating an improvement: moving a dependency into a form the tool cannot measure is not reduced coupling. Use D to follow the change, and the code to explain it.</p>
+            <p class="article-end"><a href="./#install">Try ply-deps with your agent <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p><a href="../">All tools</a></p>
+        <p>Made by <a href="https://codify-consulting.no">Codify Consulting AS</a></p>
+        <p>© 2026 Codify Consulting AS</p>
+      </div>
+    </footer>
+  </body>
+</html>
