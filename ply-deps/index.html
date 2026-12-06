@@ -34,6 +34,7 @@
             <div><dt>Score</dt><dd>D, from 1 to 10</dd></div>
             <div><dt>Focus</dt><dd>Java package dependencies</dd></div>
             <div><dt>Workflow</dt><dd>Made for your coding agent</dd></div>
+            <div><dt>Platforms</dt><dd>macOS arm64 · Linux x86_64</dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
           </dl>
         </div>
@@ -72,9 +73,9 @@
           </div>
           <div class="install-copy">
             <ol>
-              <li>Install the tool.
+              <li>Install the tool. Download the binary for macOS (Apple silicon) or Linux x86_64 (Ubuntu 24.04 or newer) from <a href="https://github.com/plybuild/ply-deps/releases/latest">GitHub Releases</a>. The <a href="https://github.com/plybuild/ply-deps#install">README</a> shows how to verify the checksum and install it.
+                <p>Or build from source. This requires Rust/Cargo and a C compiler.</p>
                 <pre><code>cargo install --git https://github.com/plybuild/ply-deps --locked</code></pre>
-                <p>Requires Rust/Cargo and a C compiler.</p>
               </li>
               <li>Add the <a href="https://github.com/plybuild/ply-deps/tree/main/skills/ply-deps">skill in <code>skills/ply-deps</code></a> to your agent.
                 <p>The README includes Claude Code setup instructions.</p>
@@ -83,6 +84,8 @@
             </ol>
             <div class="contact-links">
               <a href="https://github.com/plybuild/ply-deps">View on GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/plybuild/ply-deps/blob/main/docs/examples.md">Examples <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/plybuild/ply-deps/blob/main/docs/performance.md">Performance: 380k lines in 0.5 s <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
