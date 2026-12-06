@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A simple tool for Java developers who want to improve their codebase. Let your agent measure dependencies and find where to break cycles with ply-deps." />
+    <meta name="description" content="A simple tool for Java developers who want to improve their codebase. Let your agent measure how tangled the imports between your Java packages are and find where to break cycles with ply-deps." />
     <meta name="theme-color" content="#f4f0e8" />
     <title>ply-deps | Better Java. Fewer cycles.</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -25,14 +25,14 @@
       <section class="hero">
         <div class="shell hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Java package dependencies</p>
+            <p class="eyebrow">Imports between Java packages</p>
             <h1>Better Java.<br />Fewer cycles.</h1>
-            <p class="lead">A simple tool for Java developers who want to improve their codebase. Your agent gives you one dependency score and finds where to break the cycles.</p>
+            <p class="lead">A simple tool for Java developers who want to improve their codebase. Your agent scores how tangled the imports between your Java packages are, and finds where to break the cycles.</p>
             <a class="primary-link" href="#install">Get started <span aria-hidden="true">↓</span></a>
           </div>
           <dl class="facts" aria-label="About ply-deps">
             <div><dt>Score</dt><dd>D, from 1 to 10</dd></div>
-            <div><dt>Focus</dt><dd>Java package dependencies</dd></div>
+            <div><dt>Focus</dt><dd>Imports between Java packages</dd></div>
             <div><dt>Workflow</dt><dd>Made for your coding agent</dd></div>
             <div><dt>Platforms</dt><dd>macOS arm64 · Linux x86_64</dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
@@ -46,7 +46,7 @@
             <h2>Find the cycle.<br />Choose the cut.</h2>
           </div>
           <div class="background-copy">
-            <p>ply-deps reads Java source and measures how dependencies connect packages. Your agent follows cycles to the classes and imports that hold them together, then proposes a dependency to remove or invert.</p>
+            <p>ply-deps reads Java source and measures how dependencies connect packages. Your agent follows cycles to the classes and imports that hold them together, then proposes a dependency to remove or invert. It looks at imports in your own source code, not Maven or Gradle dependencies.</p>
             <p>Measure before and after a change. A single cut can leave other paths intact; the agent checks whether it actually helped.</p>
             <p>D runs from 1 to 10; higher is better, with a target of 9. The scale is experimental and uncalibrated. What matters is the change in D, using the same scope and tool version, supported by the source.</p>
           </div>
@@ -80,7 +80,7 @@
               <li>Add the <a href="https://github.com/plybuild/ply-deps/tree/main/skills/ply-deps">skill in <code>skills/ply-deps</code></a> to your agent.
                 <p>The README includes Claude Code setup instructions.</p>
               </li>
-              <li>Ask your agent to measure package dependencies, investigate cycles, or compare a change.</li>
+              <li>Ask your agent to measure how your packages depend on each other, investigate cycles, or compare a change.</li>
             </ol>
             <div class="contact-links">
               <a href="https://github.com/plybuild/ply-deps">View on GitHub <span aria-hidden="true">↗</span></a>
